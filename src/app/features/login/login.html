@@ -1,0 +1,61 @@
+<section class="bg-gray-100 p-10 border border-gray-100 w-[50%] mx-auto my-10 " >
+<h1 class="mt-4 text-3xl font-extrabold text-transparent bg-clip-text 
+           bg-gradient-to-r from-green-600 via-gray-400 to-gray-400 
+           text-center mb-6 relative 
+           after:content-[''] after:block after:w-24 after:h-1 
+           after:bg-green-600 after:mx-auto after:mt-2 " >Login</h1>
+<form [formGroup]="LoginForm" (ngSubmit)="submitForm()" >
+
+    
+    <div class="relative mt-5">
+    <input type="email" 
+    formControlName="email"
+    class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border--500 focus:outline-none focus:ring-0 focus:border-green-600 peer" placeholder=" " />
+    <label for="floating_filled" class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-600 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100green peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Email</label>
+</div>
+             <!-- validation email -->
+    @if (LoginForm.get('email')?.errors && LoginForm.get('email')?.touched) {
+         <div class="text-red-700" >
+        @if (LoginForm.get('email')?.errors?.['required']) {
+        <p>Email Is Required</p>
+        }
+        @if (LoginForm.get('email')?.errors?.['email']) {
+                     <p>Enter valid Email </p>
+        }
+         
+    </div>
+    }
+     <!-- end validation email -->
+    <div class="relative my-5">
+    <input type="password" 
+    formControlName="password"
+    class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border--500 focus:outline-none focus:ring-0 focus:border-green-600 peer" placeholder=" " />
+    <label for="floating_filled" class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-600 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100green peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Password</label>
+</div>
+                          <!-- validation pass-->
+    @if (LoginForm.get('password')?.errors && LoginForm.get('password')?.touched) {
+         <div class="text-red-700" >
+        @if (LoginForm.get('password')?.errors?.['required']) {
+        <p>Password Is Required</p>
+        }
+        @if (LoginForm.get('password')?.errors?.['pattern']) {
+                     <p>Enter valid Password</p>
+        }
+         
+    </div>
+    }
+                       <!-- end validation pass -->
+  
+    
+    
+ 
+      <p class="text-red-700" >{{errMsg}}</p>
+  <button   class="btn mt-5">Login
+    @if (IsLoading) {
+        <i class="fas fa-spinner" ></i>
+
+    }
+  </button>
+  <a  class="text-green-900 underline" routerLink="/reset password">reset Password</a>
+</form>
+</section>

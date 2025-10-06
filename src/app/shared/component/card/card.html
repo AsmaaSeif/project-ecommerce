@@ -1,0 +1,23 @@
+     <div class="overflow-hidden m-3 group/card bg-white border border-gray-400 hover:border-green-400 cursor-pointer rounded-md p-3">
+        
+     <div [routerLink]="['/productDetails',productData?._id]">
+        <div class="">
+           <img [src]="productData?.imageCover" alt="" class="w-full  " >
+           <h3 class="text-green-700" >{{productData?.category.name}} </h3>
+           <h4> {{productData?.title|uppercase| onSale}} </h4>
+           </div>
+           <div class="flex  justify-between items-center" >
+           <div class="" >
+             <span>{{productData?.ratingsQuantity}}</span>
+             <i class="fas fa-star text-yellow-400 "></i>
+         </div>
+         <div> 
+            <span>{{productData?.price | currency:'EGP' }}</span> 
+        </div>
+     </div>
+     </div>
+
+     <button  (click)="AddProduct(productData?._id)" class="btn  group-hover/card:translate-y-[0%]  translate-y-[130%] transition-all duration-300">Add to Cart</button>
+
+
+  </div>

@@ -1,0 +1,117 @@
+<section class="bg-gray-100 p-10 border border-gray-100 w-[50%] mx-auto my-10 " >
+<h1 class="mt-4 text-3xl font-extrabold text-transparent bg-clip-text 
+           bg-gradient-to-r from-green-600 via-gray-400 to-gray-400 
+           text-center mb-6 relative 
+           after:content-[''] after:block after:w-24 after:h-1 
+           after:bg-green-600 after:mx-auto after:mt-2" >Register Now</h1>
+<form [formGroup]="RegisterForm" (ngSubmit)="submitForm()" >
+    <div class="relative mt-5">
+    <input type="text" 
+    formControlName="name"
+    class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border--500 focus:outline-none focus:ring-0 focus:border-green-600 peer" placeholder=" " />
+    <label for="floating_filled" class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-600 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100green peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Name</label>
+</div>
+   <!-- validation name -->
+    @if (RegisterForm.get('name')?.errors && RegisterForm.get('name')?.touched) {
+         <div class="text-red-700" >
+        @if (RegisterForm.get('name')?.errors?.['required']) {
+        <p>Name Is Required</p>
+        }
+        @if (RegisterForm.get('name')?.errors?.['maxlength']) {
+                     <p>Max Length Is 10 Chars</p>
+        }
+         @if (RegisterForm.get('name')?.errors?.['minlength']) {
+            <p>Min Length Is 3 Chars</p>
+        }
+    </div>
+    }
+     <!-- end validation name -->
+    
+    
+ 
+    <div class="relative mt-5">
+    <input type="email" 
+    formControlName="email"
+    class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border--500 focus:outline-none focus:ring-0 focus:border-green-600 peer" placeholder=" " />
+    <label for="floating_filled" class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-600 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100green peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Email</label>
+</div>
+             <!-- validation email -->
+    @if (RegisterForm.get('email')?.errors && RegisterForm.get('email')?.touched) {
+         <div class="text-red-700" >
+        @if (RegisterForm.get('email')?.errors?.['required']) {
+        <p>Email Is Required</p>
+        }
+        @if (RegisterForm.get('email')?.errors?.['email']) {
+                     <p>Enter valid Email </p>
+        }
+         
+    </div>
+    }
+     <!-- end validation email -->
+    <div class="relative my-5">
+    <input type="password" 
+    formControlName="password"
+    class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border--500 focus:outline-none focus:ring-0 focus:border-green-600 peer" placeholder=" " />
+    <label for="floating_filled" class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-600 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100green peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Password</label>
+</div>
+                          <!-- validation pass-->
+    @if (RegisterForm.get('password')?.errors && RegisterForm.get('password')?.touched) {
+         <div class="text-red-700" >
+        @if (RegisterForm.get('password')?.errors?.['required']) {
+        <p>Password Is Required</p>
+        }
+        @if (RegisterForm.get('password')?.errors?.['pattern']) {
+                     <p>Enter valid Password</p>
+        }
+         
+    </div>
+    }
+                       <!-- end validation pass -->
+  
+    <div class="relative my-5">
+    <input type="password" 
+    formControlName="rePassword"
+    class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border--500 focus:outline-none focus:ring-0 focus:border-green-600 peer" placeholder=" " />
+    <label for="floating_filled" class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-600 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100green peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Confirm Password</label>
+</div>
+                             <!-- validation rePassword -->
+    @if (RegisterForm.get('rePassword')?.errors && RegisterForm.get('rePassword')?.touched) {
+         <div class="text-red-700" >
+        @if (RegisterForm.get('rePassword')?.errors?.['required']) {
+        <p>Confirm Password Is Required</p>
+        }
+    </div>
+    }
+      @if ((RegisterForm.getError('notMatch') && RegisterForm.get('rePassword')?.touched)) {
+        <p class="text-red-700">confirm password not match</p>
+
+                            <!-- end validation rePassword -->
+}
+    <div class="relative mt-5">
+    <input type="tel" 
+    formControlName="phone"
+    class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border--500 focus:outline-none focus:ring-0 focus:border-green-600 peer" placeholder=" " />
+    <label for="floating_filled" class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-green-600 peer-focus:dark:text-green-500 peer-placeholder-shown:scale-100green peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">Phone</label>
+</div>
+                 <!-- validation phone -->
+    @if (RegisterForm.get('phone')?.errors && RegisterForm.get('phone')?.touched) {
+         <div class="text-red-700" >
+        @if (RegisterForm.get('phone')?.errors?.['required']) {
+        <p>Phone Is Required</p>
+        }
+        @if (RegisterForm.get('phone')?.errors?.['pattern']) {
+                     <p>Enter valid Phone Number </p>
+        }
+         
+    </div>
+    }
+     <!-- end validation phone -->
+      <p class="text-red-700" >{{errMsg}}</p>
+  <button   class="btn mt-5">Register
+    @if (IsLoading) {
+        <i class="fas fa-spinner" ></i>
+
+    }
+  </button>
+</form>
+</section>

@@ -1,0 +1,32 @@
+
+<div class="flex w-[85%] mx-auto py-20 " >
+    <div class="flex flex-wrap" >
+        <div class="w-4/12">
+            <img [src]="dataDetails()?.imageCover" class="w-full">
+        </div>
+         <div class="w-8/12 flex flex-col justify-around px-4 "> 
+            <div>
+               <h2 class="text-3xl">{{dataDetails()?.title}}</h2>
+               <p class="text-xl font-light text-gray-700" >{{dataDetails()?.description}}</p>
+            </div>
+            <div>
+           <h3 class="text-green-700" >{{dataDetails()?.category?.name}}</h3>
+           <div class="flex  justify-between items-center" >
+            <div> 
+            <span class="text-gray-700" >{{dataDetails()?.price}}EGP</span> 
+           </div>      
+            <div class="" >
+             <span>{{dataDetails()?.ratingsQuantity}}</span>
+             <i class="fas fa-star text-yellow-400 "></i>
+            </div>
+            </div>
+            <button (click)="AddProduct(dataDetails()?._id)" class="btn  
+            group-hover/card:translate-y-[0%]  
+            translate-y-[130%] transition-all 
+            duration-300 py-20 ">Add to Cart</button>
+             </div>
+         </div>
+        
+    
+    </div>
+</div>

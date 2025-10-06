@@ -1,0 +1,14 @@
+<div class="container w-[90%] mx-auto" >
+  <!-- searchInput -->
+  <div class="my-5 w-[50%] mx-auto " > 
+    <input  [(ngModel)]="inputText"  type="text" placeholder="Search By ProductName" class="w-full border border-gray-600 rounded-xl " >
+        <p>{{inputText}}  </p>
+  </div>
+  <div class=" grid md:grid-cols-12" >
+    @for (data of dataList() | search : inputText; track $index) {
+       <div class="md:col-span-3" >
+     <app-card [productData]="data"></app-card>
+       </div>
+    }
+  </div>
+</div>
