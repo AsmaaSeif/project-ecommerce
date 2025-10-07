@@ -1,23 +1,39 @@
-     <div class="overflow-hidden m-3 group/card bg-white border border-gray-400 hover:border-green-400 cursor-pointer rounded-md p-3">
-        
-     <div [routerLink]="['/productDetails',productData?._id]">
-        <div class="">
-           <img [src]="productData?.imageCover" alt="" class="w-full  " >
-           <h3 class="text-green-700" >{{productData?.category.name}} </h3>
-           <h4> {{productData?.title|uppercase| onSale}} </h4>
-           </div>
-           <div class="flex  justify-between items-center" >
-           <div class="" >
-             <span>{{productData?.ratingsQuantity}}</span>
-             <i class="fas fa-star text-yellow-400 "></i>
-         </div>
-         <div> 
-            <span>{{productData?.price | currency:'EGP' }}</span> 
-        </div>
-     </div>
-     </div>
+<div
+  class="overflow-hidden m-3 group/card bg-white border border-gray-400 hover:border-green-400 cursor-pointer rounded-md p-3 flex flex-col justify-between relative"
+>
+  <div [routerLink]="['/productDetails', productData?._id]">
+    <img [src]="productData?.imageCover" alt="" class="w-full rounded-md" />
+    <div class="mt-2">
+      <h3 class="text-green-700 font-semibold text-sm tracking-wide">
+        {{ productData?.category.name }}
+      </h3>
+      <h4 class="text-gray-800 font-bold text-base mt-1 truncate">
+        {{ productData?.title | uppercase }}
+      </h4>
 
-     <button  (click)="AddProduct(productData?._id)" class="btn  group-hover/card:translate-y-[0%]  translate-y-[130%] transition-all duration-300">Add to Cart</button>
+      <!-- الوصف يظهر عند الهوفر -->
+      <p
+        class="text-gray-500 text-sm overflow-hidden max-h-10 group-hover/card:max-h-40 transition-all duration-500"
+      >
+        {{ productData?.description }}
+      </p>
+    </div>
 
-
+    <div class="flex justify-between items-center mt-3">
+      <div>
+        <span>{{ productData?.ratingsQuantity }}</span>
+        <i class="fas fa-star text-yellow-400"></i>
+      </div>
+      <div>
+        <span>{{ productData?.price | currency: 'EGP' }}</span>
+      </div>
+    </div>
   </div>
+
+  <button
+    (click)="AddProduct(productData?._id)"
+    class="btn bg-green-600 text-white rounded-md mt-4 py-2 group-hover/card:translate-y-[0%] translate-y-[140%] transition-all duration-300"
+  >
+    Add to Cart
+  </button>
+</div>

@@ -3,7 +3,7 @@ import { HttpInterceptorFn } from '@angular/common/http';
 export const authInterceptorInterceptor: HttpInterceptorFn = (req, next) => {
   if (typeof window !== 'undefined') {
     const token = localStorage.getItem('token');
-    // console.log('🟢 Interceptor triggered');
+    // console.log(' Interceptor triggered');
 
     if (token) {
       const clonedReq = req.clone({
@@ -11,7 +11,7 @@ export const authInterceptorInterceptor: HttpInterceptorFn = (req, next) => {
           token: token,
         },
       });
-      console.log('🔑 Header sent:', clonedReq.headers);
+      console.log(' Header sent:', clonedReq.headers);
       return next(clonedReq);
     }
   }

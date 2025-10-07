@@ -1,0 +1,17 @@
+s.description {
+  height: 3rem; 
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; 
+  -webkit-box-orient: vertical;
+  transition: all 0.4s ease;
+}
+
+.group\/card:hover .description {
+  -webkit-line-clamp: unset; 
+  height: auto;
+  background-color: #f9f9f9;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+}
